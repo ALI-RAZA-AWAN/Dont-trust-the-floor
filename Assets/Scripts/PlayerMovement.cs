@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     private float moveInput;
     private bool isGrounded;
     private bool isLocked;
+    private float jumpCooldownTimer;
 
     private float animTimer;
     private int walkIndex;
@@ -38,6 +39,9 @@ public class PlayerMovement : MonoBehaviour
     {
         if (isLocked) return;
 
+        if (jumpCooldownTimer > 0f)
+            jumpCooldownTimer -= Time.deltaTime;
+
         moveInput = Input.GetAxisRaw("Horizontal");
 
         if (moveInput != 0f)
@@ -50,8 +54,18 @@ public class PlayerMovement : MonoBehaviour
         if (groundCheck != null)
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundRadius, groundLayer);
 
-        if (Input.GetButtonDown("Jump") && isGrounded)
+        if (Input.GetButtonDown("Jump") && isGrounded && jumpCooldownTimer <= 0f)
+        {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            isGrounded = false;
+            jumpCooldownTimer = 0.15f;
+
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayJumpSfx();
+        }
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetWalking(isGrounded && Mathf.Abs(moveInput) > 0.01f);
 
         UpdateSprite();
     }
@@ -67,6 +81,9 @@ public class PlayerMovement : MonoBehaviour
         isLocked = true;
         moveInput = 0f;
         rb.linearVelocity = Vector2.zero;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.SetWalking(false);
 
         animTimer = 0f;
         walkIndex = 0;
