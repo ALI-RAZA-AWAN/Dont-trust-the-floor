@@ -423,9 +423,9 @@ MonoBehaviour:
   stepHeight: 1
   totalSteps: 5
   interval: 1.5
-  slideSpeed: 8
-  dropDelay: 2
-  dropSpeed: 10
+  slideSpeed: 15
+  dropDelay: 1
+  dropSpeed: 20
 --- !u!4 &270974088
 Transform:
   m_ObjectHideFlags: 0
@@ -1694,7 +1694,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
-  jumpForce: 12
+  jumpForce: 13
   groundCheck: {fileID: 1468741349}
   groundRadius: 0.2
   groundLayer:
@@ -1768,7 +1768,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 5
+  m_GravityScale: 4
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
